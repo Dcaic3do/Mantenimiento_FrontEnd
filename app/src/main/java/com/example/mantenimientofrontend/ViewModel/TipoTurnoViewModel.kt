@@ -15,12 +15,35 @@ class TipoTurnoViewModel : ViewModel() {
     private val _tipoTurnos = MutableLiveData<List<TipoTurno>>(emptyList())
     val tipoTurnos: MutableLiveData<List<TipoTurno>> = _tipoTurnos
 
-    fun listarTipoTurnos() {
+    fun listar() {
         viewModelScope.launch {
             val tipoTurnoList = withContext(Dispatchers.IO) {
                 repository.listar()
             }
             _tipoTurnos.postValue(tipoTurnoList ?: emptyList())
+        }
+    }
+
+    fun obtenerPorI(id: Long) {
+        viewModelScope.launch {
+            val tipoTurno = withContext(Dispatchers.IO) {
+                repository.obtenerPorID(id)
+            }
+
+        }
+    }
+
+    fun guardar(tipoTurno: TipoTurno) {
+        viewModelScope.launch {
+            repository.guardar(tipoTurno)
+            listar() // <-- Esto es clave para que la UI se actualice
+        }
+    }
+
+    fun eliminar(id: Long) {
+        viewModelScope.launch {
+            repository.eliminar(id)
+            listar() // <-- Igualmente aquí
         }
     }
 }

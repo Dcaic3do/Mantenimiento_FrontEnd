@@ -27,7 +27,7 @@ fun TipoTurnoScreen(
 
     // Cargar datos al iniciar
     LaunchedEffect(Unit) {
-        viewModel.listarTipoTurnos()
+        viewModel.listar()
     }
 
     Column(modifier = Modifier.fillMaxSize().padding(16.dp)) {
