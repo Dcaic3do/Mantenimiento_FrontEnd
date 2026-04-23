@@ -1,10 +1,10 @@
-package com.example.mantenimientofrontend
+package com.example.mantenimientofrontend.Repository
 
 import com.example.mantenimientofrontend.Interfaces.RetrofitClient
 import com.example.mantenimientofrontend.Model.TipoTurno
 
 class TipoTurnoRepository {
-    suspend fun listarTipoTurno(): List<TipoTurno>{
-        return RetrofitClient.apiService.listarTipoTurno()
+    suspend fun listar(): List<TipoTurno>{
+        return RetrofitClient.apiService.listar()
     }
 }
