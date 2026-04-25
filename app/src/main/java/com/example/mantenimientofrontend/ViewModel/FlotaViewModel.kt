@@ -18,32 +18,49 @@ class FlotaViewModel : ViewModel() {
 
     fun listar() {
         viewModelScope.launch {
-            val data = withContext(Dispatchers.IO) {
-                repository.listar()
+            try {
+                val data = withContext(Dispatchers.IO) {
+                    repository.listar()
+                }
+                _flotas.postValue(data ?: emptyList())
+            } catch (e: Exception) {
+                _flotas.postValue(emptyList())
+                e.printStackTrace()
             }
-            _flotas.postValue(data ?: emptyList())
         }
     }
 
     fun obtenerPorID(id: Long) {
         viewModelScope.launch {
-            withContext(Dispatchers.IO) {
-                repository.obtenerPorID(id)
+            try {
+                withContext(Dispatchers.IO) {
+                    repository.obtenerPorID(id)
+                }
+            } catch (e: Exception) {
+                e.printStackTrace()
             }
         }
     }
 
     fun guardar(flota: Flota) {
         viewModelScope.launch {
-            repository.guardar(flota)
-            listar()
+            try {
+                repository.guardar(flota)
+                listar()
+            } catch (e: Exception) {
+                e.printStackTrace()
+            }
         }
     }
 
     fun eliminar(id: Long) {
         viewModelScope.launch {
-            repository.eliminar(id)
-            listar()
+            try {
+                repository.eliminar(id)
+                listar()
+            } catch (e: Exception) {
+                e.printStackTrace()
+            }
         }
     }
 }

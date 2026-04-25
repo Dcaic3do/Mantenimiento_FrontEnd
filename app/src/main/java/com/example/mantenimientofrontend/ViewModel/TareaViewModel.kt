@@ -19,33 +19,50 @@ class TareaViewModel : ViewModel() {
 
     fun listar() {
         viewModelScope.launch {
-            val data = withContext(Dispatchers.IO) {
-                repository.listar()
+            try {
+                val data = withContext(Dispatchers.IO) {
+                    repository.listar()
+                }
+                _tareas.postValue(data ?: emptyList())
+            } catch (e: Exception) {
+                _tareas.postValue(emptyList())
+                e.printStackTrace()
             }
-            _tareas.postValue(data ?: emptyList())
         }
     }
 
     fun obtenerPorID(id: Long) {
         viewModelScope.launch {
-            val data = withContext(Dispatchers.IO) {
-                repository.obtenerPorID(id)
+            try {
+                val data = withContext(Dispatchers.IO) {
+                    repository.obtenerPorID(id)
+                }
+                _tarea.postValue(data)
+            } catch (e: Exception) {
+                e.printStackTrace()
             }
-            _tarea.postValue(data)
         }
     }
 
     fun guardar(tarea: Tarea) {
         viewModelScope.launch {
-            repository.guardar(tarea)
-            listar()
+            try {
+                repository.guardar(tarea)
+                listar()
+            } catch (e: Exception) {
+                e.printStackTrace()
+            }
         }
     }
 
     fun eliminar(id: Long) {
         viewModelScope.launch {
-            repository.eliminar(id)
-            listar()
+            try {
+                repository.eliminar(id)
+                listar()
+            } catch (e: Exception) {
+                e.printStackTrace()
+            }
         }
     }
 }

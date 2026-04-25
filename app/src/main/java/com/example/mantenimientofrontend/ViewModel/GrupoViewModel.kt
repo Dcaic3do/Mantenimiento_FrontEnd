@@ -18,32 +18,49 @@ class GrupoViewModel : ViewModel() {
 
     fun listar() {
         viewModelScope.launch {
-            val data = withContext(Dispatchers.IO) {
-                repository.listar()
+            try {
+                val data = withContext(Dispatchers.IO) {
+                    repository.listar()
+                }
+                _grupos.postValue(data ?: emptyList())
+            } catch (e: Exception) {
+                _grupos.postValue(emptyList())
+                e.printStackTrace()
             }
-            _grupos.postValue(data ?: emptyList())
         }
     }
 
     fun obtenerPorID(id: Long) {
         viewModelScope.launch {
-            withContext(Dispatchers.IO) {
-                repository.obtenerPorID(id)
+            try {
+                withContext(Dispatchers.IO) {
+                    repository.obtenerPorID(id)
+                }
+            } catch (e: Exception) {
+                e.printStackTrace()
             }
         }
     }
 
     fun guardar(grupo: Grupo) {
         viewModelScope.launch {
-            repository.guardar(grupo)
-            listar()
+            try {
+                repository.guardar(grupo)
+                listar()
+            } catch (e: Exception) {
+                e.printStackTrace()
+            }
         }
     }
 
     fun eliminar(id: Long) {
         viewModelScope.launch {
-            repository.eliminar(id)
-            listar()
+            try {
+                repository.eliminar(id)
+                listar()
+            } catch (e: Exception) {
+                e.printStackTrace()
+            }
         }
     }
 }

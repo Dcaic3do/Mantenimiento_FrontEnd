@@ -19,33 +19,50 @@ class TiempoTallerViewModel : ViewModel() {
 
     fun listar() {
         viewModelScope.launch {
-            val data = withContext(Dispatchers.IO) {
-                repository.listar()
+            try {
+                val data = withContext(Dispatchers.IO) {
+                    repository.listar()
+                }
+                _tiemposTaller.postValue(data ?: emptyList())
+            } catch (e: Exception) {
+                _tiemposTaller.postValue(emptyList())
+                e.printStackTrace()
             }
-            _tiemposTaller.postValue(data ?: emptyList())
         }
     }
 
     fun obtenerPorID(id: Long) {
         viewModelScope.launch {
-            val data = withContext(Dispatchers.IO) {
-                repository.obtenerPorID(id)
+            try {
+                val data = withContext(Dispatchers.IO) {
+                    repository.obtenerPorID(id)
+                }
+                _tiempoTaller.postValue(data)
+            } catch (e: Exception) {
+                e.printStackTrace()
             }
-            _tiempoTaller.postValue(data)
         }
     }
 
     fun guardar(tiempoTaller: TiempoTaller) {
         viewModelScope.launch {
-            repository.guardar(tiempoTaller)
-            listar()
+            try {
+                repository.guardar(tiempoTaller)
+                listar()
+            } catch (e: Exception) {
+                e.printStackTrace()
+            }
         }
     }
 
     fun eliminar(id: Long) {
         viewModelScope.launch {
-            repository.eliminar(id)
-            listar()
+            try {
+                repository.eliminar(id)
+                listar()
+            } catch (e: Exception) {
+                e.printStackTrace()
+            }
         }
     }
 }

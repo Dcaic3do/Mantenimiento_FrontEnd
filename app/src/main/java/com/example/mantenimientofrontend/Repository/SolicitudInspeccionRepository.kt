@@ -1,7 +1,10 @@
 package com.example.mantenimientofrontend.Repository
 
 import com.example.mantenimientofrontend.Interfaces.RetrofitClient
+import com.example.mantenimientofrontend.Model.EstadoRequest
 import com.example.mantenimientofrontend.Model.SolicitudInspeccion
+import retrofit2.Response
+
 
 class SolicitudInspeccionRepository {
 
@@ -19,5 +22,9 @@ class SolicitudInspeccionRepository {
 
     suspend fun eliminar(id: Long) {
         RetrofitClient.apiService.eliminarSolicitud(id)
+    }
+
+    suspend fun actualizarEstado(id: Long, request: EstadoRequest): Response<Void> {
+        return RetrofitClient.apiService.actualizarEstado(id, request)
     }
 }

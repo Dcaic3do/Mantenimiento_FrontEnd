@@ -19,33 +19,50 @@ class TecnicaViewModel : ViewModel() {
 
     fun listar() {
         viewModelScope.launch {
-            val data = withContext(Dispatchers.IO) {
-                repository.listar()
+            try {
+                val data = withContext(Dispatchers.IO) {
+                    repository.listar()
+                }
+                _tecnicas.postValue(data ?: emptyList())
+            } catch (e: Exception) {
+                _tecnicas.postValue(emptyList())
+                e.printStackTrace()
             }
-            _tecnicas.postValue(data ?: emptyList())
         }
     }
 
     fun obtenerPorID(id: Long) {
         viewModelScope.launch {
-            val data = withContext(Dispatchers.IO) {
-                repository.obtenerPorID(id)
+            try {
+                val data = withContext(Dispatchers.IO) {
+                    repository.obtenerPorID(id)
+                }
+                _tecnica.postValue(data)
+            } catch (e: Exception) {
+                e.printStackTrace()
             }
-            _tecnica.postValue(data)
         }
     }
 
     fun guardar(tecnica: Tecnica) {
         viewModelScope.launch {
-            repository.guardar(tecnica)
-            listar()
+            try {
+                repository.guardar(tecnica)
+                listar()
+            } catch (e: Exception) {
+                e.printStackTrace()
+            }
         }
     }
 
     fun eliminar(id: Long) {
         viewModelScope.launch {
-            repository.eliminar(id)
-            listar()
+            try {
+                repository.eliminar(id)
+                listar()
+            } catch (e: Exception) {
+                e.printStackTrace()
+            }
         }
     }
 }

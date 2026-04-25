@@ -11,6 +11,10 @@ kotlin = "2.0.21"
 firebaseAppdistributionGradle = "5.1.1"
 navigationRuntimeAndroid = "2.9.0"
 lifecycleViewmodelKtx = "2.10.0"
+uiGraphics = "1.11.0"
+material3 = "1.4.0"
+ui = "1.11.0"
+foundation = "1.11.0"
 
 
 [libraries]
@@ -31,6 +35,10 @@ androidx-material3 = { group = "androidx.compose.material3", name = "material3" 
 firebase-appdistribution-gradle = { group = "com.google.firebase", name = "firebase-appdistribution-gradle", version.ref = "firebaseAppdistributionGradle" }
 androidx-navigation-runtime-android = { group = "androidx.navigation", name = "navigation-runtime-android", version.ref = "navigationRuntimeAndroid" }
 androidx-lifecycle-viewmodel-ktx = { group = "androidx.lifecycle", name = "lifecycle-viewmodel-ktx", version.ref = "lifecycleViewmodelKtx" }
+androidx-compose-ui-graphics = { group = "androidx.compose.ui", name = "ui-graphics", version.ref = "uiGraphics" }
+androidx-compose-material3 = { group = "androidx.compose.material3", name = "material3", version.ref = "material3" }
+androidx-compose-ui = { group = "androidx.compose.ui", name = "ui", version.ref = "ui" }
+androidx-compose-foundation = { group = "androidx.compose.foundation", name = "foundation", version.ref = "foundation" }
 
 [plugins]
 android-application = { id = "com.android.application", version.ref = "agp" }

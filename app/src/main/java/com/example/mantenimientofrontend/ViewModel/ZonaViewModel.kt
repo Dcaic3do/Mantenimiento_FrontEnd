@@ -19,33 +19,50 @@ class ZonaViewModel : ViewModel() {
 
     fun listar() {
         viewModelScope.launch {
-            val data = withContext(Dispatchers.IO) {
-                repository.listar()
+            try {
+                val data = withContext(Dispatchers.IO) {
+                    repository.listar()
+                }
+                _zonas.postValue(data ?: emptyList())
+            } catch (e: Exception) {
+                _zonas.postValue(emptyList())
+                e.printStackTrace()
             }
-            _zonas.postValue(data ?: emptyList())
         }
     }
 
     fun obtenerPorID(id: Long) {
         viewModelScope.launch {
-            val data = withContext(Dispatchers.IO) {
-                repository.obtenerPorID(id)
+            try {
+                val data = withContext(Dispatchers.IO) {
+                    repository.obtenerPorID(id)
+                }
+                _zona.postValue(data)
+            } catch (e: Exception) {
+                e.printStackTrace()
             }
-            _zona.postValue(data)
         }
     }
 
     fun guardar(zona: Zona) {
         viewModelScope.launch {
-            repository.guardar(zona)
-            listar()
+            try {
+                repository.guardar(zona)
+                listar()
+            } catch (e: Exception) {
+                e.printStackTrace()
+            }
         }
     }
 
     fun eliminar(id: Long) {
         viewModelScope.launch {
-            repository.eliminar(id)
-            listar()
+            try {
+                repository.eliminar(id)
+                listar()
+            } catch (e: Exception) {
+                e.printStackTrace()
+            }
         }
     }
 }

@@ -17,33 +17,49 @@ class TipoTurnoViewModel : ViewModel() {
 
     fun listar() {
         viewModelScope.launch {
-            val tipoTurnoList = withContext(Dispatchers.IO) {
-                repository.listar()
+            try {
+                val tipoTurnoList = withContext(Dispatchers.IO) {
+                    repository.listar()
+                }
+                _tipoTurnos.postValue(tipoTurnoList ?: emptyList())
+            } catch (e: Exception) {
+                _tipoTurnos.postValue(emptyList())
+                e.printStackTrace()
             }
-            _tipoTurnos.postValue(tipoTurnoList ?: emptyList())
         }
     }
 
     fun obtenerPorI(id: Long) {
         viewModelScope.launch {
-            val tipoTurno = withContext(Dispatchers.IO) {
-                repository.obtenerPorID(id)
+            try {
+                withContext(Dispatchers.IO) {
+                    repository.obtenerPorID(id)
+                }
+            } catch (e: Exception) {
+                e.printStackTrace()
             }
-
         }
     }
 
     fun guardar(tipoTurno: TipoTurno) {
         viewModelScope.launch {
-            repository.guardar(tipoTurno)
-            listar() // <-- Esto es clave para que la UI se actualice
+            try {
+                repository.guardar(tipoTurno)
+                listar()
+            } catch (e: Exception) {
+                e.printStackTrace()
+            }
         }
     }
 
     fun eliminar(id: Long) {
         viewModelScope.launch {
-            repository.eliminar(id)
-            listar() // <-- Igualmente aquí
+            try {
+                repository.eliminar(id)
+                listar()
+            } catch (e: Exception) {
+                e.printStackTrace()
+            }
         }
     }
 }

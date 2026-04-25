@@ -19,33 +19,50 @@ class TurnoViewModel : ViewModel() {
 
     fun listar() {
         viewModelScope.launch {
-            val data = withContext(Dispatchers.IO) {
-                repository.listar()
+            try {
+                val data = withContext(Dispatchers.IO) {
+                    repository.listar()
+                }
+                _turnos.postValue(data ?: emptyList())
+            } catch (e: Exception) {
+                _turnos.postValue(emptyList())
+                e.printStackTrace()
             }
-            _turnos.postValue(data ?: emptyList())
         }
     }
 
     fun obtenerPorID(id: Long) {
         viewModelScope.launch {
-            val data = withContext(Dispatchers.IO) {
-                repository.obtenerPorID(id)
+            try {
+                val data = withContext(Dispatchers.IO) {
+                    repository.obtenerPorID(id)
+                }
+                _turno.postValue(data)
+            } catch (e: Exception) {
+                e.printStackTrace()
             }
-            _turno.postValue(data)
         }
     }
 
     fun guardar(turno: Turno) {
         viewModelScope.launch {
-            repository.guardar(turno)
-            listar()
+            try {
+                repository.guardar(turno)
+                listar()
+            } catch (e: Exception) {
+                e.printStackTrace()
+            }
         }
     }
 
     fun eliminar(id: Long) {
         viewModelScope.launch {
-            repository.eliminar(id)
-            listar()
+            try {
+                repository.eliminar(id)
+                listar()
+            } catch (e: Exception) {
+                e.printStackTrace()
+            }
         }
     }
 }

@@ -19,33 +19,50 @@ class TiempoTrasladoViewModel : ViewModel() {
 
     fun listar() {
         viewModelScope.launch {
-            val data = withContext(Dispatchers.IO) {
-                repository.listar()
+            try {
+                val data = withContext(Dispatchers.IO) {
+                    repository.listar()
+                }
+                _tiemposTraslado.postValue(data ?: emptyList())
+            } catch (e: Exception) {
+                _tiemposTraslado.postValue(emptyList())
+                e.printStackTrace()
             }
-            _tiemposTraslado.postValue(data ?: emptyList())
         }
     }
 
     fun obtenerPorID(id: Long) {
         viewModelScope.launch {
-            val data = withContext(Dispatchers.IO) {
-                repository.obtenerPorID(id)
+            try {
+                val data = withContext(Dispatchers.IO) {
+                    repository.obtenerPorID(id)
+                }
+                _tiempoTraslado.postValue(data)
+            } catch (e: Exception) {
+                e.printStackTrace()
             }
-            _tiempoTraslado.postValue(data)
         }
     }
 
     fun guardar(tiempoTraslado: TiempoTraslado) {
         viewModelScope.launch {
-            repository.guardar(tiempoTraslado)
-            listar()
+            try {
+                repository.guardar(tiempoTraslado)
+                listar()
+            } catch (e: Exception) {
+                e.printStackTrace()
+            }
         }
     }
 
     fun eliminar(id: Long) {
         viewModelScope.launch {
-            repository.eliminar(id)
-            listar()
+            try {
+                repository.eliminar(id)
+                listar()
+            } catch (e: Exception) {
+                e.printStackTrace()
+            }
         }
     }
 }

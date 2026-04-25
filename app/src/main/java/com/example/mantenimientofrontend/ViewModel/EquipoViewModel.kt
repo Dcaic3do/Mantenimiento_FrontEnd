@@ -18,32 +18,49 @@ class EquipoViewModel : ViewModel() {
 
     fun listar() {
         viewModelScope.launch {
-            val data = withContext(Dispatchers.IO) {
-                repository.listar()
+            try {
+                val data = withContext(Dispatchers.IO) {
+                    repository.listar()
+                }
+                _equipos.postValue(data ?: emptyList())
+            } catch (e: Exception) {
+                _equipos.postValue(emptyList())
+                e.printStackTrace()
             }
-            _equipos.postValue(data ?: emptyList())
         }
     }
 
     fun obtenerPorID(id: Long) {
         viewModelScope.launch {
-            withContext(Dispatchers.IO) {
-                repository.obtenerPorID(id)
+            try {
+                withContext(Dispatchers.IO) {
+                    repository.obtenerPorID(id)
+                }
+            } catch (e: Exception) {
+                e.printStackTrace()
             }
         }
     }
 
     fun guardar(equipo: Equipo) {
         viewModelScope.launch {
-            repository.guardar(equipo)
-            listar()
+            try {
+                repository.guardar(equipo)
+                listar()
+            } catch (e: Exception) {
+                e.printStackTrace()
+            }
         }
     }
 
     fun eliminar(id: Long) {
         viewModelScope.launch {
-            repository.eliminar(id)
-            listar()
+            try {
+                repository.eliminar(id)
+                listar()
+            } catch (e: Exception) {
+                e.printStackTrace()
+            }
         }
     }
 }

@@ -2,16 +2,19 @@ package com.example.mantenimientofrontend.ui.theme
 
 import androidx.compose.ui.graphics.Color
 
-val Primary = Color(0xFF4CAF50)       // Verde salud
-val PrimaryDark = Color(0xFF388E3C)
-val Accent = Color(0xFFFFC107)        // Amarillo energía
-val Background = Color(0xFFF5F5F5)
-val Surface = Color.White
-val TextPrimary = Color(0xFF212121)
-val TextSecondary = Color(0xFF757575)
-val Error = Color(0xFFD32F2F)
+val PrimaryBlue = Color(0xFF1E3A5F)
+val SecondaryBlue = Color(0xFF2F5D8C)
+val AccentOrange = Color(0xFFFF8C42)
 
-// Colores por objetivo (opcional)
-val ObjetivoPerderPeso = Color(0xFFEF5350) // Rojo suave
-val ObjetivoMantener = Color(0xFF42A5F5)   // Azul
-val ObjetivoGanarMasa = Color(0xFFAB47BC)  // Morado
+val SuccessGreen = Color(0xFF2ECC71)
+val WarningOrange = Color(0xFFF39C12)
+val ErrorRed = Color(0xFFE74C3C)
+
+val BackgroundLight = Color(0xFFF4F6F8)
+val BackgroundDark = Color(0xFF121212)
+
+val SurfaceLight = Color(0xFFFFFFFF)
+val SurfaceDark = Color(0xFF1E1E1E)
+
+val TextPrimary = Color(0xFF1A1A1A)
+val TextSecondary = Color(0xFF6B7280)

@@ -19,4 +19,8 @@ class AsignacionRepository {
     suspend fun eliminar(id: Long) {
         RetrofitClient.apiService.eliminarAsignacion(id)
     }
+
+    suspend fun ejecutarAsignacion(): List<Asignacion> {
+        return RetrofitClient.apiService.ejecutarAsignacion()
+    }
 }

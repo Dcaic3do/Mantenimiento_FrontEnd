@@ -6,16 +6,29 @@ import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.sp
 
-// Set of Material typography styles to start with
-val AppTypography = Typography(
-    bodyLarge = TextStyle(
-        fontFamily = FontFamily.SansSerif, // Usa Roboto o similar
-        fontWeight = FontWeight.Normal,
-        fontSize = 16.sp
-    ),
+val Typography = Typography(
+
     titleLarge = TextStyle(
         fontFamily = FontFamily.SansSerif,
         fontWeight = FontWeight.Bold,
         fontSize = 22.sp
+    ),
+
+    titleMedium = TextStyle(
+        fontWeight = FontWeight.SemiBold,
+        fontSize = 18.sp
+    ),
+
+    bodyLarge = TextStyle(
+        fontSize = 16.sp
+    ),
+
+    bodyMedium = TextStyle(
+        fontSize = 14.sp
+    ),
+
+    labelSmall = TextStyle(
+        fontSize = 12.sp,
+        color = TextSecondary
     )
 )

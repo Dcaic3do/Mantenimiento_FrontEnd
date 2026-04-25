@@ -9,6 +9,6 @@ data class Turno (
     @SerializedName("id_grupo")
     val grupo: Long,
     val fecha: Date,
-    @SerializedName("id_tipoTurno")
+    @SerializedName("id_tipo_turno")
     val tipoTurno: Long
 )
